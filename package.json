@@ -16,7 +16,7 @@
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Source Control"
+    "SCM Providers"
   ],
   "activationEvents": [
     "onCommand:workingTreeDiff.compareWithRef",
@@ -87,8 +87,8 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src --ext ts",
-    "test": "npm run compile",
-    "vscode:prepublish": "npm run compile",
+    "test": "pnpm run compile",
+    "vscode:prepublish": "pnpm run compile",
     "package": "vsce package",
     "publish": "vsce publish"
   },
@@ -100,5 +100,6 @@
     "@vscode/vsce": "^3.6.3",
     "eslint": "^8.57.0",
     "typescript": "^5.5.2"
-  }
+  },
+  "packageManager": "pnpm@10.23.0"
 }
