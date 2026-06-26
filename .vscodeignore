@@ -1,7 +1,12 @@
 node_modules
 .pnpm-store
 src
-*.map
+**/*.map
 .vscode
+.gitignore
 .eslintrc.json
 tsconfig.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+resources/**
+*.vsix

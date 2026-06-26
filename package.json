@@ -3,7 +3,15 @@
   "displayName": "Working Tree Diff",
   "description": "Compare the current Git working tree against a selected ref or commit.",
   "version": "0.0.1",
-  "publisher": "local",
+  "publisher": "sutie",
+  "license": "MIT",
+  "keywords": [
+    "git",
+    "diff",
+    "working tree",
+    "source control",
+    "scm"
+  ],
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -79,15 +87,18 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src --ext ts",
-    "test": "npm run compile"
+    "test": "npm run compile",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package",
+    "publish": "vsce publish"
   },
   "devDependencies": {
     "@types/node": "^20.14.8",
     "@types/vscode": "1.90.0",
     "@typescript-eslint/eslint-plugin": "^7.13.1",
     "@typescript-eslint/parser": "^7.13.1",
+    "@vscode/vsce": "^3.6.3",
     "eslint": "^8.57.0",
     "typescript": "^5.5.2"
-  },
-  "packageManager": "pnpm@10.23.0+sha512.21c4e5698002ade97e4efe8b8b4a89a8de3c85a37919f957e7a0f30f38fbc5bbdd05980ffe29179b2fb6e6e691242e098d945d1601772cad0fef5fb6411e2a4b"
+  }
 }
