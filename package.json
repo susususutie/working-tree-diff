@@ -1,0 +1,93 @@
+{
+  "name": "working-tree-diff",
+  "displayName": "Working Tree Diff",
+  "description": "Compare the current Git working tree against a selected ref or commit.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Source Control"
+  ],
+  "activationEvents": [
+    "onCommand:workingTreeDiff.compareWithRef",
+    "onView:workingTreeDiff.files"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "workingTreeDiff.compareWithRef",
+        "title": "Working Tree Diff: Compare with Ref",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "workingTreeDiff.openFileDiff",
+        "title": "Working Tree Diff: Open File Diff"
+      },
+      {
+        "command": "workingTreeDiff.refresh",
+        "title": "Working Tree Diff: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "workingTreeDiff.showTreeView",
+        "title": "Working Tree Diff: Show as Tree",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "workingTreeDiff.showListView",
+        "title": "Working Tree Diff: Show as List",
+        "icon": "$(list-flat)"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "workingTreeDiff.files",
+          "name": "Working Tree Diff"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "workingTreeDiff.compareWithRef",
+          "when": "view == workingTreeDiff.files",
+          "group": "navigation"
+        },
+        {
+          "command": "workingTreeDiff.refresh",
+          "when": "view == workingTreeDiff.files",
+          "group": "navigation"
+        },
+        {
+          "command": "workingTreeDiff.showTreeView",
+          "when": "view == workingTreeDiff.files && workingTreeDiff.viewMode == list",
+          "group": "navigation@3"
+        },
+        {
+          "command": "workingTreeDiff.showListView",
+          "when": "view == workingTreeDiff.files && workingTreeDiff.viewMode == tree",
+          "group": "navigation@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.8",
+    "@types/vscode": "1.90.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.1",
+    "@typescript-eslint/parser": "^7.13.1",
+    "eslint": "^8.57.0",
+    "typescript": "^5.5.2"
+  },
+  "packageManager": "pnpm@10.23.0+sha512.21c4e5698002ade97e4efe8b8b4a89a8de3c85a37919f957e7a0f30f38fbc5bbdd05980ffe29179b2fb6e6e691242e098d945d1601772cad0fef5fb6411e2a4b"
+}
