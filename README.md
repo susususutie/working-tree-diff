@@ -1,3 +1,5 @@
+[English](README.md) | [中文](README.zh-CN.md)
+
 # Working Tree Diff
 
 A lightweight VS Code extension for comparing the current Git working tree with a selected ref or commit.
