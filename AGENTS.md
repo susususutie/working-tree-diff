@@ -8,11 +8,11 @@ VS Code extension ("Working Tree Diff") — compares the Git working tree agains
 
 | Task | Command |
 |------|---------|
-| Type-check / compile | `pnpm run compile` |
-| Lint | `pnpm run lint` |
-| Package .vsix | `pnpm run package` |
+| Type-check / compile | `corepack pnpm run compile` |
+| Lint | `corepack pnpm run lint` |
+| Package .vsix | `corepack pnpm run package` |
 
-There are no real tests — `pnpm run test` just runs `compile`. Always run `pnpm run lint` and `pnpm run compile` after changes.
+Always run `corepack pnpm run lint` and `corepack pnpm run compile` after changes.
 
 ## Architecture
 
@@ -24,7 +24,7 @@ There are no real tests — `pnpm run test` just runs `compile`. Always run `pnp
 
 ## Conventions
 
-- pnpm as package manager (`packageManager: pnpm@10.23.0`)
+- pnpm as package manager, always invoke via `corepack pnpm` to pin the version from `packageManager` field
 - TypeScript strict mode, CommonJS output, ES2022 target
 - ESLint with `@typescript-eslint/recommended`
 - Output directory: `dist/` (gitignored)
