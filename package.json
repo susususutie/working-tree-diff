@@ -2,9 +2,24 @@
   "name": "working-tree-diff",
   "displayName": "Working Tree Diff",
   "description": "Compare the current Git working tree against a selected ref or commit.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "sutie",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/susususutie/working-tree-diff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/susususutie/working-tree-diff/issues"
+  },
+  "homepage": "https://github.com/susususutie/working-tree-diff#readme",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "preview": true,
   "keywords": [
     "git",
     "diff",

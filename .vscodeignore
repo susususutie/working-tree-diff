@@ -8,5 +8,5 @@ src
 tsconfig.json
 pnpm-lock.yaml
 pnpm-workspace.yaml
-resources/**
+resources/**/*.md
 *.vsix
