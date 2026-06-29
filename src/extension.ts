@@ -381,8 +381,7 @@ class DirectoryItem extends vscode.TreeItem {
     super(path.posix.basename(directoryPath), vscode.TreeItemCollapsibleState.Expanded);
 
     this.directoryPath = directoryPath;
-    const parentPath = path.posix.dirname(directoryPath);
-    this.description = parentPath === '.' ? undefined : parentPath;
+    this.tooltip = directoryPath;
     this.contextValue = 'workingTreeDiffDirectory';
     this.iconPath = new vscode.ThemeIcon('folder');
   }
@@ -396,10 +395,9 @@ class ChangedFileItem extends vscode.TreeItem {
   constructor(readonly changedFile: ChangedFile, checked: boolean, label: string) {
     super(label, vscode.TreeItemCollapsibleState.None);
 
-    this.description = statusLabel(changedFile.status);
     this.tooltip = `${statusLabel(changedFile.status)} - ${changedFile.filePath}`;
     this.contextValue = 'changedFile';
-    this.iconPath = new vscode.ThemeIcon(statusIcon(changedFile.status));
+    this.iconPath = new vscode.ThemeIcon(statusIcon(changedFile.status), statusIconColor(changedFile.status));
     this.checkboxState = checked ? vscode.TreeItemCheckboxState.Checked : vscode.TreeItemCheckboxState.Unchecked;
     this.command = {
       command: 'workingTreeDiff.openFileDiff',
@@ -462,6 +460,18 @@ function statusIcon(status: ChangeStatus): string {
       return 'diff-added';
     case 'D':
       return 'diff-removed';
+  }
+}
+
+function statusIconColor(status: ChangeStatus): vscode.ThemeColor {
+  switch (status) {
+    case 'M':
+      return new vscode.ThemeColor('gitDecoration.modifiedResourceForeground');
+    case 'A':
+    case '??':
+      return new vscode.ThemeColor('gitDecoration.addedResourceForeground');
+    case 'D':
+      return new vscode.ThemeColor('gitDecoration.deletedResourceForeground');
   }
 }
 

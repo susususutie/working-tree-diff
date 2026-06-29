@@ -2,7 +2,7 @@
   "name": "working-tree-diff",
   "displayName": "Working Tree Diff",
   "description": "Compare the current Git working tree against a selected ref or commit.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "sutie",
   "license": "MIT",
   "repository": {
