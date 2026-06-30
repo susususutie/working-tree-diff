@@ -14,6 +14,11 @@ VS Code extension ("Working Tree Diff") — compares the Git working tree agains
 
 Always run `corepack pnpm run lint` and `corepack pnpm run compile` after changes.
 
+When changing the extension version in `package.json`, update `CHANGELOG.md` in
+the same change and record what changed compared with the previous version.
+
+Use Chinese for commit messages in this repository.
+
 ## Architecture
 
 - Entry point: `src/extension.ts` — exports `activate` / `deactivate`
@@ -26,6 +31,6 @@ Always run `corepack pnpm run lint` and `corepack pnpm run compile` after change
 
 - pnpm as package manager, always invoke via `corepack pnpm` to pin the version from `packageManager` field
 - TypeScript strict mode, CommonJS output, ES2022 target
-- ESLint with `@typescript-eslint/recommended`
+- ESLint flat config with `@typescript-eslint/recommended`
 - Output directory: `dist/` (gitignored)
 - Never commit `dist/`, `node_modules/`, `.pnpm-store/`, or `*.vsix`

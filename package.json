@@ -28,7 +28,7 @@
     "scm"
   ],
   "engines": {
-    "vscode": "^1.90.0"
+    "vscode": "^1.101.0"
   },
   "categories": [
     "SCM Providers"
@@ -101,19 +101,21 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "lint": "eslint src --ext ts",
+    "lint": "eslint src",
     "vscode:prepublish": "tsc -p ./",
     "package": "vsce package",
     "publish": "vsce publish"
   },
   "devDependencies": {
-    "@types/node": "^20.14.8",
-    "@types/vscode": "1.90.0",
-    "@typescript-eslint/eslint-plugin": "^7.13.1",
-    "@typescript-eslint/parser": "^7.13.1",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.13.2",
+    "@types/vscode": "1.101.0",
+    "@typescript-eslint/eslint-plugin": "^8.62.0",
+    "@typescript-eslint/parser": "^8.62.0",
     "@vscode/vsce": "^3.6.3",
-    "eslint": "^8.57.0",
-    "typescript": "^5.5.2"
+    "eslint": "^10.6.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.0"
   },
   "packageManager": "pnpm@10.23.0",
   "pnpm": {
