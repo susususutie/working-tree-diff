@@ -1,11 +1,32 @@
-# Change Log
+# 更新日志
+
+## 0.0.4
+
+- 优化目录树展示：目录行只显示目录名，完整路径移入悬浮提示。
+- 优化文件行展示：状态文本移入悬浮提示，减少列表中的重复信息。
+- 为修改、新增、未跟踪、删除等状态图标增加 Git 装饰色。
+
+## 0.0.3
+
+- 在 0.0.2 的发布准备与文档补充后，更新插件版本号。
+
+## 0.0.2
+
+- 补充 Marketplace 发布元数据，包括发布者、许可证、仓库、问题反馈、主页、图标、横幅、预览状态、问答方式和关键词。
+- 将插件分类调整为 `SCM Providers`。
+- 增加基于 `@vscode/vsce` 的打包和发布脚本。
+- 增加 `vscode:prepublish`，确保打包前执行 TypeScript 构建。
+- 配置 pnpm 构建依赖批准项，支持打包相关的原生依赖。
+- 更新 `.vscodeignore`，并忽略生成的 `.vsix` 文件，减少发布包中的无关内容。
+- 新增中文 README，并在中英文文档之间增加跳转链接。
+- 更新插件横幅配色和图标资源。
 
 ## 0.0.1
 
-- Initial release.
-- Compare the current Git working tree with a selected ref or commit.
-- Show changed files in the built-in Source Control view.
-- Open file diffs with VS Code's native diff editor.
-- Support modified, added, deleted, and untracked files.
-- Support list and tree display modes.
-- Allow marking files as handled with checkboxes.
+- 初始版本。
+- 支持将当前 Git 工作区改动与指定引用或提交进行对比。
+- 在 VS Code 内置源代码管理视图中展示变更文件。
+- 使用 VS Code 原生 diff 编辑器打开文件对比。
+- 支持修改、新增、删除和未跟踪文件。
+- 支持列表和目录树两种展示模式。
+- 支持使用复选框标记已处理文件。
