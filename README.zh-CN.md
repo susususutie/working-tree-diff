@@ -7,7 +7,7 @@
 
 ## 功能
 
-- 命令：`Working Tree Diff: Compare with Ref`
+- 命令面板：`Working Tree Diff: Compare`
 - 选择本地或远程分支，或直接输入任意引用/提交 ID
 - 视图标题栏提供对比、刷新、树/列表切换按钮
 - 使用复选框标记已查看文件，不改变 Git 状态
@@ -19,6 +19,6 @@
 
 ## 使用步骤
 
-1. 在 SCM 面板 `Working Tree Diff` 视图的标题栏中，点击对比图标按钮，或通过命令面板运行 `Working Tree Diff: Compare with Ref`
+1. 在 SCM 面板 `Working Tree Diff` 视图的标题栏中，点击对比图标按钮，或通过命令面板运行 `Working Tree Diff: Compare`
 2. 选择或输入要对比的引用（分支名、标签名或提交哈希）
 3. 在生成的差异文件列表中点击文件，查看对比

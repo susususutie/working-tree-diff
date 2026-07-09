@@ -43,6 +43,9 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('workingTreeDiff.refresh', async () => {
       await provider.refreshFromGit();
     }),
+    vscode.commands.registerCommand('workingTreeDiff.clearComparison', () => {
+      provider.clearComparison();
+    }),
     vscode.commands.registerCommand('workingTreeDiff.showTreeView', () => {
       provider.setViewMode('tree');
     }),
@@ -255,6 +258,19 @@ class ChangedFilesProvider implements vscode.TreeDataProvider<TreeNode> {
     } finally {
       this.onDidChangeTreeDataEmitter.fire();
     }
+  }
+
+  clearComparison(): void {
+    if (!this.workspaceRoot && !this.target && this.files.length === 0) {
+      vscode.window.showInformationMessage('No Working Tree Diff comparison to clear.');
+      return;
+    }
+
+    this.workspaceRoot = undefined;
+    this.target = undefined;
+    this.files = [];
+    this.checkedFiles.clear();
+    this.onDidChangeTreeDataEmitter.fire();
   }
 
   getTreeItem(element: TreeNode): vscode.TreeItem {

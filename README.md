@@ -6,7 +6,7 @@ A lightweight VS Code extension for comparing the current Git working tree with 
 
 ## Features
 
-- Command: `Working Tree Diff: Compare with Ref`
+- Command palette: `Working Tree Diff: Compare`
 - Pick a local or remote branch, or type any ref / commit id directly
 - Show results in VS Code's built-in Source Control view under `Working Tree Diff`
 - Provide title-bar actions for `Compare with Ref`, tree/list display mode, and `Refresh`

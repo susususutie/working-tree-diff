@@ -2,7 +2,7 @@
   "name": "working-tree-diff",
   "displayName": "Working Tree Diff",
   "description": "Compare the current Git working tree against a selected ref or commit.",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "publisher": "sutie",
   "license": "MIT",
   "repository": {
@@ -42,26 +42,36 @@
     "commands": [
       {
         "command": "workingTreeDiff.compareWithRef",
-        "title": "Working Tree Diff: Compare with Ref",
+        "title": "Compare",
+        "category": "Working Tree Diff",
         "icon": "$(git-compare)"
       },
       {
         "command": "workingTreeDiff.openFileDiff",
-        "title": "Working Tree Diff: Open File Diff"
+        "title": "Open Diff",
+        "category": "Working Tree Diff"
       },
       {
         "command": "workingTreeDiff.refresh",
-        "title": "Working Tree Diff: Refresh",
+        "title": "Refresh",
+        "category": "Working Tree Diff",
         "icon": "$(refresh)"
       },
       {
+        "command": "workingTreeDiff.clearComparison",
+        "title": "Clear Comparison",
+        "category": "Working Tree Diff"
+      },
+      {
         "command": "workingTreeDiff.showTreeView",
-        "title": "Working Tree Diff: Show as Tree",
+        "title": "View as Tree",
+        "category": "Working Tree Diff",
         "icon": "$(list-tree)"
       },
       {
         "command": "workingTreeDiff.showListView",
-        "title": "Working Tree Diff: Show as List",
+        "title": "View as List",
+        "category": "Working Tree Diff",
         "icon": "$(list-flat)"
       }
     ],
@@ -94,6 +104,11 @@
           "command": "workingTreeDiff.showListView",
           "when": "view == workingTreeDiff.files && workingTreeDiff.viewMode == tree",
           "group": "navigation@3"
+        },
+        {
+          "command": "workingTreeDiff.clearComparison",
+          "when": "view == workingTreeDiff.files",
+          "group": "workingTreeDiff@1"
         }
       ]
     }
